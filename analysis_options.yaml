@@ -6,6 +6,7 @@ analyzer:
     - "**/*.freezed.dart"
     - "**/*.mocks.dart"
     - "build/**"
+    - android/**
   language:
     strict-casts: true
     strict-raw-types: true

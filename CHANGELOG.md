@@ -1,3 +1,8 @@
+# 3.1.0
+
+* Updates the minimum supported SDK version to Flutter 3.44/Dart 3.12.
+* Migrates to built-in Kotlin.
+
 # 3.0.0-dev.1
 
 * Added functions `requestProfiles` and `requestActiveProfile` to query the available profiles and the active profile
