@@ -16,10 +16,10 @@ class ProfileNameEmptyError extends Error {}
 class FlutterDataWedge extends DataWedgeFlutterApi {
   /// Used to create a new [FlutterDataWedge]
   FlutterDataWedge()
-      : assert(
-          _instCount == 0,
-          'Dont construct this class. Use .instance instead',
-        ) {
+    : assert(
+        _instCount == 0,
+        'Dont construct this class. Use .instance instead',
+      ) {
     _instCount++;
     DataWedgeFlutterApi.setup(this);
   }
@@ -50,10 +50,7 @@ class FlutterDataWedge extends DataWedgeFlutterApi {
         profileName: profileName,
         configMode: ConfigMode.update,
         appList: [
-          AppEntry(
-            packageName: packageName,
-            activityList: ['*'],
-          ),
+          AppEntry(packageName: packageName, activityList: ['*']),
         ],
         intentParamters: PluginIntentParamters(
           intentOutputEnabled: true,
@@ -99,9 +96,7 @@ class FlutterDataWedge extends DataWedgeFlutterApi {
   }
 
   /// Update a profile config
-  Future<void> setConfig(
-    ProfileConfig config,
-  ) async {
+  Future<void> setConfig(ProfileConfig config) async {
     await _hostApi.setProfileConfig(config);
   }
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_datawedge/flutter_datawedge.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,9 +11,7 @@ void main() {
   runApp(
     MaterialApp(
       title: 'Flutter DataWedge Example',
-      theme: ThemeData(
-        primarySwatch: Colors.cyan,
-      ),
+      theme: ThemeData(primarySwatch: Colors.cyan),
       home: MyApp(),
     ),
   );
@@ -30,15 +28,17 @@ Future<void> dwTest() async {
   }
 
   var config = ProfileConfig(
-      profileName: "TestFlutter",
-      profileEnabled: true,
-      configMode: ConfigMode.update,
-      barcodeParamters: PluginBarcodeParamters(
-          scannerSelection: ScannerIdentifer.auto,
-          enableHardwareTrigger: true,
-          enableAimMode: false,
-          upcEeanLinearDecode: true,
-          dataBarToUpcEan: true));
+    profileName: "TestFlutter",
+    profileEnabled: true,
+    configMode: ConfigMode.update,
+    barcodeParamters: PluginBarcodeParamters(
+      scannerSelection: ScannerIdentifer.auto,
+      enableHardwareTrigger: true,
+      enableAimMode: false,
+      upcEeanLinearDecode: true,
+      dataBarToUpcEan: true,
+    ),
+  );
 
   await dataWedge.setConfig(config);
 
@@ -92,34 +92,36 @@ class _MyAppState extends State<MyApp> {
     final scan = _scans[index];
 
     return ListTile(
-      title: Text(
-        scan.dataString,
-        maxLines: 2,
+      title: Text(scan.dataString, maxLines: 2),
+      subtitle: Wrap(
+        spacing: 4,
+        children: [
+          Chip(
+            visualDensity: VisualDensity.compact,
+            label: Text(scan.labelType.name.toString()),
+          ),
+          Chip(
+            visualDensity: VisualDensity.compact,
+            label: Text(scan.decodeMode.name.toString()),
+          ),
+          Chip(
+            visualDensity: VisualDensity.compact,
+            label: Text(scan.source.name.toString()),
+          ),
+        ],
       ),
-      subtitle: Wrap(spacing: 4, children: [
-        Chip(
-            visualDensity: VisualDensity.compact,
-            label: Text(scan.labelType.name.toString())),
-        Chip(
-            visualDensity: VisualDensity.compact,
-            label: Text(scan.decodeMode.name.toString())),
-        Chip(
-            visualDensity: VisualDensity.compact,
-            label: Text(scan.source.name.toString()))
-      ]),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('🦓 Flutter DataWedge Example'),
-      ),
+      appBar: AppBar(title: const Text('🦓 Flutter DataWedge Example')),
       bottomNavigationBar: Container(
-        decoration: BoxDecoration(color: Colors.grey.shade200, boxShadow: [
-          BoxShadow(color: Colors.grey.shade400, blurRadius: 10)
-        ]),
+        decoration: BoxDecoration(
+          color: Colors.grey.shade200,
+          boxShadow: [BoxShadow(color: Colors.grey.shade400, blurRadius: 10)],
+        ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Column(
@@ -137,19 +139,20 @@ class _MyAppState extends State<MyApp> {
                 },
                 child: ElevatedButton(
                   child: Text("Trigger"),
-                  onPressed:
-                      _status?.newState == ScannerState.waiting ? () {} : null,
+                  onPressed: _status?.newState == ScannerState.waiting
+                      ? () {}
+                      : null,
                 ),
               ),
               Row(
                 children: [
-                  Text((_status?.newState.toString() ?? "Unknown"),
-                      style: Theme.of(context).textTheme.labelLarge),
+                  Text(
+                    (_status?.newState.toString() ?? "Unknown"),
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
                 ],
               ),
-              SizedBox(
-                height: 8,
-              ),
+              SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
@@ -157,19 +160,17 @@ class _MyAppState extends State<MyApp> {
                       onPressed: _status?.newState != ScannerState.disabled
                           ? null
                           : () async =>
-                              FlutterDataWedge.instance.enablePlugin(),
+                                FlutterDataWedge.instance.enablePlugin(),
                       child: Text('Enable Scanner'),
                     ),
                   ),
-                  SizedBox(
-                    width: 8,
-                  ),
+                  SizedBox(width: 8),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: _status?.newState == ScannerState.disabled
                           ? null
                           : () async =>
-                              FlutterDataWedge.instance.disablePlugin(),
+                                FlutterDataWedge.instance.disablePlugin(),
                       child: Text('Disable Scanner'),
                     ),
                   ),
@@ -185,9 +186,7 @@ class _MyAppState extends State<MyApp> {
                       child: Text('Activate Scanner'),
                     ),
                   ),
-                  SizedBox(
-                    width: 8,
-                  ),
+                  SizedBox(width: 8),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: (_status?.newState == ScannerState.waiting)
